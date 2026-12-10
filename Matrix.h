@@ -1,6 +1,15 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
+/**
+ * ATTENTION: Within the assignment it was not specified which file to put the block comments in.
+ * I have the block comments in the Matrix.cpp file, NOT this file.
+ * These comments are brief comments to easily see what the methods are for.
+ * The proper comments are in the other file.
+ * Test case comments are in the TestMatrix.cpp file.
+ * Ty :)
+ */
 class Matrix
 {
 private:
@@ -16,7 +25,7 @@ public:
 
     // 2nd, copy matrix onto new matrix
     Matrix(const Matrix &mat);
-    // test case, copy matrix onto new matrix
+    // 2nd test case, copy matrix onto new matrix
     static void test_case_Matrix_copy();
 
     // 3rd, copy matrix values onto new matrix with mxn dimensions
@@ -54,15 +63,25 @@ public:
     // 9th, test case minus 2 matrixes and return matrix with total
     static void test_case_Matrix_operator_minus();
 
+    // 10th, multiply 2 matrixes and return matrix with total
     Matrix operator*(const Matrix &mat);
+    // 10th, test case multiply 2 matrixes and return matrix with total
+    static void test_case_Matrix_operator_multiply();
 
+    // 11th, transpose(swap row and col indexes and swap values to new places);
     Matrix operator~() const;
+    // 11th test case, transpose(swap row and col indexes and swap values to new places);
+    static void test_case_Matrix_operator_transpose();
 
+    // 12th, check if matrixes are equal
     bool operator==(const Matrix &mat);
+    // 12th, test for if matrixes are equal
+    static void test_case_Matrix_operator_equals();
 
+    // 13th create new string that joins all elements of matrix into a string
     string toStr();
-
-    void printMatrix();
+    // 13th, test case create new string that joins all elements of matrix into a string
+    static void test_case_Matrix_operator_toStr();
 
     ~Matrix()
     {

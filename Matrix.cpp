@@ -1,16 +1,20 @@
-#include <iostream>
 #include "Matrix.h"
+#include <iostream>
 #include <string>
 using namespace std;
 
-/* *
+/**
+ * Block comments are in this file.
+ */
+
+/**
  * Constructs a Matrix with dimensions of unsigned int m and unsigned int n (given by the specification).
- * All values will be 0 in the array.
+ * All values will be 0 in the matrix.
  * @param m = number of rows
  * @param n = number of cols
  * @throw out_of_range if m or n are 0.
  * @return nothing but a Matrix is created of dimensions m and n and
- * all values within the array will be initialized as 0.
+ * all values within the matrix will be initialized as 0.
  */
 Matrix::Matrix(unsigned int m, unsigned int n)
 {
@@ -32,14 +36,14 @@ Matrix::Matrix(unsigned int m, unsigned int n)
     }
 }
 
-/* *
+/**
  * Create a new Matrix that is a copy of an inputted matrix, copying the same dimensions and values.
  * The row and column value will come from the row and cols value from the inputted matrix.
  * The values will be in the same positions as the inputted matrix.
  * @param mat is another matrix.
  * @throws out_of_range if m or n is 0, the inputs variable names are stated in the sentence to
  * differentiate between the Matrix classes.
- * @return nothing but a new Matrix created which is a copy of the inputted array.
+ * @return nothing but a new Matrix created which is a copy of the inputted matrix.
  */
 
 Matrix::Matrix(const Matrix &mat)
@@ -62,11 +66,11 @@ Matrix::Matrix(const Matrix &mat)
     }
 }
 
-/* *
+/**
  * Construct a new Matrix with dimensions from m and n and values copied from an inputted Matrix.
  * @param m = number of rows.
  * @param n = number of cols.
- * @param array = pointer to the array that called the function.
+ * @param array = pointer to the matrix that called the function.
  * @throw out_of_range if m or n are 0.
  * @return nothing but a Matrix is created with values copied from inputted Matrix and
  * dimensions m and n from input.
@@ -95,7 +99,7 @@ Matrix::Matrix(int **array, unsigned int m, unsigned int n)
 }
 
 /**
- * Returns the row value of the array.
+ * Returns the row value of the matrix
  * @param none.
  * @throw an out_of_range exception if rows is 0.
  * @return an unsigned int value called rows which represents the row value.
@@ -111,7 +115,7 @@ unsigned int Matrix::rows1() const
 }
 
 /**
- * Returns the column value of the array.
+ * Returns the column value of the matrix.
  * @param none.
  * @throw an out_of_range exception if rows is 0.
  * @return an unsigned int value called cols which represents the column value.
@@ -126,7 +130,7 @@ unsigned int Matrix::cols1() const
 }
 
 /**
- * Returns the value of row value i and column value j in the array.
+ * Returns the value of row value i and column value j in the matrix.
  * @param i = row value number.
  * @param j = column value number.
  * @throw an out_of_range exception if  i or j is 0 or rows or cols are 0.
@@ -142,12 +146,12 @@ int Matrix::get(unsigned i, unsigned j) const
 }
 
 /**
- * Sets the value using the inputted value onto row value i and column value j in the array.
+ * Sets the value using the inputted value onto row value i and column value j in the matrix.
  * @param i = row value number.
  * @param j = column value number.
- * @param value = value to set array[i][j] to.
+ * @param value = value to set matrix[i][j] to.
  * @throw an out_of_range exception if  i, j,rows, cols are 0.
- * @return nothing but set value of array[i][j] as inputted value.
+ * @return nothing but set value of matrix[i][j] as inputted value.
  */
 
 void Matrix::set(unsigned i, unsigned j, int value)
@@ -160,11 +164,11 @@ void Matrix::set(unsigned i, unsigned j, int value)
 }
 
 /**
- * Creates a new array that adds 2 arrays together and stores the totals
- * The 2 arrays are the inputted array and the array that calls the function.
+ * Creates a new matrix that adds 2 matrixs together and stores the totals
  * @param mat is another matrix.
  * @throw an out_of_range exception if rows or cols is 0.
- * @return an array called result that stores the totals.
+ * @throw an out_of_range exception if 2 matrixes are not same dimensions.
+ * @return an matrix called result that stores the totals.
  */
 
 Matrix Matrix::operator+(const Matrix &mat)
@@ -177,6 +181,11 @@ Matrix Matrix::operator+(const Matrix &mat)
         throw out_of_range("Operator+ method index out of bounds");
     }
 
+    if (mat.rows != rows || mat.cols != cols)
+    {
+        throw out_of_range("Operator+ method not same dimensions");
+    }
+
     for (unsigned int i = 0; i < rows; i++)
     {
         for (unsigned int j = 0; j < cols; j++)
@@ -187,26 +196,58 @@ Matrix Matrix::operator+(const Matrix &mat)
     return result;
 }
 
+/**
+ * Creates a new matrix that minuses 2 matrixs and stores the totals
+ * @param mat is another matrix.
+ * @throw an out_of_range exception if rows or cols is 0.
+ * @throw an out_of_range exception if 2 matrixes are not same dimensions.
+ * @return an matrix called result that stores the totals of differences of 2 matrixes.
+ */
 Matrix Matrix::operator-(const Matrix &mat)
 {
 
     Matrix result(rows, cols);
 
+    if (rows == 0 || cols == 0)
+    {
+        throw out_of_range("Operator- method index out of bounds");
+    }
+    if (mat.rows != rows || mat.cols != cols)
+    {
+        throw out_of_range("Operator- method not same dimensions");
+    }
+
     for (unsigned int i = 0; i < rows; i++)
     {
         for (unsigned int j = 0; j < cols; j++)
-        { // assuming it doesn't matter which order the matrices are although this will change the answer
+        {
             result.matrix[i][j] = matrix[i][j] - mat.matrix[i][j];
         }
     }
     return result;
 }
 
+/**
+ * Creates a new matrix that minuses 2 matrixs and stores the totals
+ * @param mat is another matrix.
+ * @throw an out_of_range exception if rows or cols is 0.
+ * @throw an out_of_range exception if 2 matrixes are not same dimensions.
+ * @return an matrix called result that stores the totals of mutliplying 2 matrixes.
+ */
 Matrix Matrix::operator*(const Matrix &mat)
 {
 
     Matrix result(rows, cols);
 
+    if (rows == 0 || cols == 0)
+    {
+        throw out_of_range("Operator* method index out of bounds");
+    }
+
+    if (mat.rows != rows || mat.cols != cols)
+    {
+        throw out_of_range("Operator* method not same dimensions");
+    }
     for (unsigned int i = 0; i < rows; i++)
     {
         for (unsigned int j = 0; j < cols; j++)
@@ -217,23 +258,54 @@ Matrix Matrix::operator*(const Matrix &mat)
     return result;
 }
 
+/**
+ * Creates a new matrix that transposes the inputted matrix (swaps the row and column value) and stores the result
+ * @param mat is another matrix.
+ * @throw an out_of_range exception if rows or cols is 0.
+ * @return an matrix called result that stores the totals of differences of 2 matrixes.
+ */
 Matrix Matrix::operator~() const
 {
 
-    Matrix res(rows, cols);
+    Matrix res(cols, rows);
+
+    if (rows == 0 || cols == 0)
+    {
+        throw out_of_range("Operator~ method index out of bounds");
+    }
 
     for (unsigned int i = 0; i < rows; i++)
     {
         for (unsigned int j = 0; j < cols; j++)
         {
-            res.matrix[i][j] = res.matrix[j][i];
+            res.matrix[j][i] = matrix[i][j];
         }
     }
     return res;
 }
 
+/**
+ * check if two matrices are the same : two matrices are the same
+ * if they both contain the same element at the same location in
+ * each matrix .
+ * @param mat is another matrix
+ * @throw an out_of_range exception if rows or cols is 0.
+ * @throw an out_of_range exception if 2 matrixes are not same dimensions.
+ * @return true if both are the same , otherwise false .
+ */
+
 bool Matrix::operator==(const Matrix &mat)
 {
+    if (rows == 0 || cols == 0)
+    {
+        throw out_of_range("Operator== method index out of bounds");
+    }
+
+    if (mat.rows != rows || mat.cols != cols)
+    {
+        throw out_of_range("Operator== method not same dimensions");
+    }
+
     for (unsigned int i = 0; i < rows; i++)
     {
         for (unsigned int j = 0; j < cols; j++)
@@ -247,32 +319,26 @@ bool Matrix::operator==(const Matrix &mat)
     return true;
 }
 
+/**
+ * Create a new matrix that takes the inputted matrix and turns the values into
+ * string type and stores as string
+ * @param mat is another matrix
+ * @throw an out_of_range exception if rows or cols is 0.
+ * @return true if both are the same , otherwise false .
+ */
 string Matrix::toStr()
 {
+    if (rows == 0 || cols == 0)
+    {
+        throw out_of_range("toStr() method index out of bounds");
+    }
     string str = "";
     for (unsigned int i = 0; i < rows; i++)
     {
         for (unsigned int j = 0; j < cols; j++)
         {
-            str += to_string(matrix[i][j]) + '\n';
+            str += to_string(matrix[i][j]);
         }
     }
     return str;
-}
-
-void test_case_1()
-{
-    Matrix mat1(2, 3);
-    mat1.printMatrix();
-}
-void Matrix::printMatrix()
-{
-    for (unsigned int i = 0; i < rows; i++)
-    {
-
-        for (unsigned int j = 0; j < cols; j++)
-        {
-            cout << matrix[i][j] << " " << endl;
-        }
-    }
 }
